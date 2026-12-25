@@ -1,5 +1,7 @@
 # 내 사진 퍼즐 / My Photo Puzzle
 
+**바로 플레이 / Play now: https://dasibit.github.io/photo-jigsaw/**
+
 [English](#english)
 
 사진을 올리면 직소 퍼즐로 잘라 주는 브라우저 게임입니다. `index.html` 파일 하나로 동작하며, 설치나 빌드가 필요 없습니다.
