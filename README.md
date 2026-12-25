@@ -20,9 +20,10 @@ python3 -m http.server 8000
 - 사진 올리기: 파일 선택, 끌어다 놓기, 붙여 넣기 (JPG, PNG, WebP 등 브라우저가 열 수 있는 형식)
 - 조각 수 5단계(약 12~150), 직소 또는 네모 타일, 조각 돌려서 섞기 켜고 끄기
 - 컴퓨터와 경주: 정해진 속도로 조각을 맞춰 가는 가상의 상대 (느긋하게, 보통, 빠르게)
-- 저장과 불러오기: `저장`을 누른 순간의 상태를 20개까지 보관하고, `저장한 게임`에서 골라 불러옵니다. 이와 별도로 하던 게임은 자동으로 저장되어 이어서 할 수 있습니다.
+- 저장과 불러오기: 노란 `저장` 버튼(멈춤 화면에서는 `지금 상태 저장`)을 누른 순간의 상태를 20개까지 보관하고, `저장한 게임`에서 골라 불러옵니다. 이와 별도로 하던 게임은 자동으로 저장되어 이어서 할 수 있습니다.
 - 한국어, 영어: 첫 방문은 브라우저 언어를 따르고, 고른 언어를 기억합니다
-- 미리보기, 힌트, 확대와 이동, 멈춤, 최고 기록
+- 원본 사진: 작은 창으로 띄워 두고 보면서 맞출 수 있습니다. 끌면 옮겨지고 누르면 커집니다.
+- 힌트, 확대와 이동, 멈춤, 최고 기록
 - 마우스, 터치, 키보드 지원
 
 ## 사진은 어디에 저장되나요
@@ -36,7 +37,7 @@ python3 -m http.server 8000
 | 옮기기 | 끌기 | `N`으로 고르고 방향키, `Enter`로 붙이기 |
 | 돌리기 | 누르기 (오른쪽 버튼은 반대로) | `R` |
 | 확대 | 휠, 두 손가락 | `+` `-`, `0`은 전체 보기 |
-| 미리보기, 힌트, 저장 | 아래 버튼 | `P`, `H`, `S` |
+| 원본 사진, 힌트, 저장 | 아래 버튼 | `P`, `H`, `S` |
 
 ## 제한
 
@@ -66,6 +67,7 @@ A browser game that cuts your own photos into jigsaw puzzles. It is a single `in
 
 - Add photos by picking, dropping or pasting them. They stay in your browser (IndexedDB), and the page's Content Security Policy blocks all network connections.
 - About 12 to 150 pieces, jigsaw or square tiles, with or without rotation.
+- Keep the original photo on screen while you play.
 - Race a simulated opponent that places pieces at a set pace.
 - Save up to 20 games and load them later. The game in progress is also saved automatically.
 - Korean and English, with mouse, touch and keyboard controls.

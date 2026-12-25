@@ -98,10 +98,11 @@ body.solo #it, body.solo #mini { display: none; }
 #tip span { display: inline-block; background: var(--mat-deep); padding: 8px 16px; border-radius: 6px; }
 #dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + var(--bottom)); display: flex; background: var(--paper); color: var(--ink); border-radius: 8px; padding: 4px; max-width: calc(100vw - 16px); }
 #dock button { min-height: 46px; min-width: 46px; padding: 0 16px; border-radius: 5px; white-space: nowrap; font-weight: 600; display: grid; place-items: center; }
-#dock button[aria-pressed=true]:not(#mute) { background: var(--cutter); }
+#dock button[aria-pressed=true]:not(#mute) { background: var(--mat); color: #fff; }
+#dock #save { background: var(--cutter); display: flex; align-items: center; gap: 6px; margin: 0 4px; font-weight: 700; } #save svg { width: 18px; height: 18px; stroke-width: 2.4; }
 #mute { padding: 0 11px !important; } #mute[aria-pressed=true] .off, #mute[aria-pressed=false] .on { display: none; }
-@media (hover: hover) { #dock button:hover:enabled:not([aria-pressed=true]), #mute:hover { background: #e4ede9; } }
-#peek { position: fixed; z-index: 2; background: var(--paper); padding: 8px; border-radius: 4px; box-shadow: 0 14px 40px rgba(4, 24, 20, .55); cursor: pointer; }
+@media (hover: hover) { #dock button:hover:enabled:not([aria-pressed=true]), #mute:hover { background: #e4ede9; } #dock #save:hover:enabled { background: #ffdb52; } }
+#peek { position: fixed; z-index: 2; background: var(--paper); padding: 6px; border-radius: 4px; box-shadow: 0 10px 30px rgba(4, 24, 20, .5); cursor: grab; touch-action: none; }
 #peek canvas { display: block; width: 100%; height: 100%; }
 #pause { position: fixed; inset: 0; background: var(--mat-deep); display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 20px; z-index: 5; }
 #pause h2 { font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
@@ -148,7 +149,7 @@ dialog .acts { display: flex; justify-content: flex-end; gap: 10px; margin-top: 
   .icon { width: 44px; height: 44px; } #clock b { font-size: 21px; } #clock span { display: none; } #dock { bottom: calc(6px + var(--bottom)); } #dock button { min-height: 40px; }
   #end { flex-direction: row; max-width: calc(100vw - 24px); width: max-content; padding: 10px 16px; gap: 20px; bottom: 6px; } #end h2 { font-size: 19px; } #end dd { font-size: 22px; } #toast { top: 60px; }
 }
-@media (max-width: 400px) { h1 { font-size: 25px; } #dock button { padding: 0 8px; } } @media (max-width: 340px) { #dock button { padding: 0 5px; font-size: 14px; } }
+@media (max-width: 400px) { #save svg { display: none; } #dock #save { margin: 0 3px; } h1 { font-size: 25px; } #dock button { padding: 0 8px; } } @media (max-width: 340px) { #dock button { padding: 0 5px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
 </style>
 </head>
@@ -196,15 +197,15 @@ dialog .acts { display: flex; justify-content: flex-end; gap: 10px; margin-top: 
   </div>
   <p id="tip" hidden><span></span></p>
   <div id="dock" role="toolbar" data-tl="toolsLabel">
-    <button id="peek-btn" aria-pressed="false" data-t="peek">미리보기</button>
+    <button id="peek-btn" aria-pressed="false" data-t="peek">원본 사진</button>
     <button id="hint" data-t="hint">힌트</button>
-    <button id="save" data-t="save">저장</button>
+    <button id="save"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></svg><span data-t="save">저장</span></button>
     <button id="whole" data-t="whole">전체 보기</button>
     <button id="pause-btn" data-t="pause">멈춤</button>
     <button id="mute" data-tl="sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11"/><path class="off" d="m16 9.7 4.6 4.6m0-4.6L16 14.3"/></svg></button>
   </div>
-  <div id="peek" hidden><canvas role="img" data-tl="finishedPhoto"></canvas></div>
-  <div id="pause" hidden><h2 data-t="paused">잠시 멈췄습니다</h2><p data-t="pausedSub">시간도 함께 멈춰 있습니다.</p><div><button class="primary" id="resume" data-t="keepGoing">계속하기</button><button class="plain" data-slots hidden></button><button class="plain" id="restart" data-t="fresh">처음부터 다시</button><button class="plain" data-help data-t="howTo">조작 방법</button></div></div>
+  <button id="peek" type="button" hidden><canvas></canvas></button>
+  <div id="pause" hidden><h2 data-t="paused">잠시 멈췄습니다</h2><p data-t="pausedSub">시간도 함께 멈춰 있습니다.</p><div><button class="primary" id="resume" data-t="keepGoing">계속하기</button><button class="plain" id="pause-save" data-t="saveNow">지금 상태 저장</button><button class="plain" data-slots hidden></button><button class="plain" id="restart" data-t="fresh">처음부터 다시</button><button class="plain" data-help data-t="howTo">조작 방법</button></div></div>
   <div id="end" hidden tabindex="-1"><div><h2 id="end-title"></h2><p id="end-text"></p></div>
     <dl><div><dt data-t="myTime">내 기록</dt><dd id="end-me"></dd></div><div id="end-it-row"><dt data-t="computer">컴퓨터</dt><dd id="end-it"></dd></div></dl>
     <div class="acts"><button class="primary" id="end-menu" data-t="another">다른 사진 고르기</button><button class="plain" id="end-again" data-t="again">다시 하기</button></div></div>
@@ -214,7 +215,7 @@ dialog .acts { display: flex; justify-content: flex-end; gap: 10px; margin-top: 
 <p id="toast" role="status" hidden></p><p id="say" class="sr" role="status"></p>
 
 <dialog id="help" aria-labelledby="help-h"><h2 id="help-h" data-t="howTo">조작 방법</h2>
-  <dl><dt data-t="hMove"></dt><dd data-t="hMoveD"></dd><dt data-t="hTurn"></dt><dd data-t="hTurnD"></dd><dt data-t="hJoin"></dt><dd data-t="hJoinD"></dd><dt data-t="hZoom"></dt><dd data-t="hZoomD"></dd></dl>
+  <dl><dt data-t="hMove"></dt><dd data-t="hMoveD"></dd><dt data-t="hTurn"></dt><dd data-t="hTurnD"></dd><dt data-t="hJoin"></dt><dd data-t="hJoinD"></dd><dt data-t="hPeek"></dt><dd data-t="hPeekD"></dd><dt data-t="hZoom"></dt><dd data-t="hZoomD"></dd></dl>
   <h3 data-t="hKeys"></h3>
   <dl><dt>N</dt><dd data-t="kNext"></dd><dt data-t="kArrows"></dt><dd data-t="kArrowsD"></dd><dt>R</dt><dd data-t="hTurn"></dd><dt>Enter</dt><dd data-t="kEnterD"></dd><dt>P, H, 0, S</dt><dd data-t="kToolsD"></dd></dl>
   <h3 data-t="credits"></h3>
@@ -260,38 +261,44 @@ for (const d of document.querySelectorAll("dialog")) d.addEventListener("click",
 const TEXT = {
   ko: {
     title: "내 사진 퍼즐", about: "내 사진을 올려 직소 퍼즐로 맞추는 게임. 컴퓨터와 경주할 수도 있습니다.", lead: "사진을 올리면 조각으로 잘라 드립니다. 사진은 이 기기에만 저장되고 어디로도 전송되지 않습니다.",
-    photosLabel: "퍼즐로 만들 사진", upload: "사진 올리기", opening: "여는 중", uploadDrop: "끌어다 놓아도 됩니다", uploadTouch: "앨범이나 카메라에서", dropHere: "여기에 놓으면 퍼즐 사진이 됩니다", pasted: "붙여 넣은 사진", removeLabel: "{name} 지우기",
+    photosLabel: "퍼즐로 만들 사진", upload: "사진 올리기", opening: "여는 중", uploadDrop: "끌어다 놓아도 됩니다", uploadTouch: "앨범이나 카메라에서", dropHere: "여기에 놓으면 퍼즐 사진이 됩니다", myPhoto: "내 사진", removeLabel: "{name} 지우기",
     count: "조각 수", shape: "조각 모양", jigsaw: "직소", tile: "네모 타일", turn: "조각 방향", turnOn: "돌려서 섞기", turnOff: "똑바로 놓기", rival: "컴퓨터와 경주", off: "안 함", slow: "느긋하게", normal: "보통", fast: "빠르게",
     info: "가로 {cols} × 세로 {rows}, {n}조각", infoRival: "가로 {cols} × 세로 {rows}, {n}조각. 컴퓨터는 약 {t}", heroLabel: "{name}, {n}조각으로 나눈 모습", start: "퍼즐 시작", resume: "이어서 하기 ({j}/{n})", fresh: "처음부터 다시", best: "최고 기록 {t}", howTo: "조작 방법",
-    puzzle: "퍼즐", table: "퍼즐판", back: "사진 고르기로 돌아가기", me: "나", computer: "컴퓨터", computerTime: "컴퓨터 {t}", miniLabel: "컴퓨터가 맞춘 만큼 드러난 그림", toolsLabel: "퍼즐 도구", peek: "미리보기", hint: "힌트", whole: "전체 보기", pause: "멈춤", save: "저장", slots: "저장한 게임", slotsN: "저장한 게임 ({n})", slotInfo: "{n}조각 중 {j}조각, {t}", load: "불러오기", saved: "저장했습니다. ‘저장한 게임’에서 언제든 불러올 수 있습니다.", slotsFull: "게임은 {n}개까지 저장합니다. 저장한 게임에서 하나를 지운 뒤 다시 저장해 주세요.", notSaved: "이 브라우저에는 저장할 수 없어, 창을 닫으면 저장한 게임이 사라집니다.", loadQ: "저장한 때로 돌아갈까요?", loadSub: "이 퍼즐에서 지금까지 맞춘 상태는 사라집니다. 남겨 두려면 취소하고 먼저 저장해 주세요.", loadYes: "돌아가기", removeSlotQ: "저장한 게임을 지울까요?", removeSlotSub: "지우면 되돌릴 수 없습니다.", sound: "소리", finishedPhoto: "완성된 사진",
+    puzzle: "퍼즐", table: "퍼즐판", back: "사진 고르기로 돌아가기", me: "나", computer: "컴퓨터", computerTime: "컴퓨터 {t}", miniLabel: "컴퓨터가 맞춘 만큼 드러난 그림", toolsLabel: "퍼즐 도구", peek: "원본 사진", peekGrow: "원본 사진 크게 보기", peekShrink: "원본 사진 작게 보기", peekTip: "사진을 끌면 옮겨지고, 누르면 커집니다.", hint: "힌트", whole: "전체 보기", pause: "멈춤", save: "저장", saveNow: "지금 상태 저장", slots: "저장한 게임", slotsN: "저장한 게임 ({n})", slotInfo: "{n}조각 중 {j}조각, {t}", load: "불러오기", saved: "저장했습니다. ‘저장한 게임’에서 언제든 불러올 수 있습니다.", slotsFull: "게임은 {n}개까지 저장합니다. 저장한 게임에서 하나를 지운 뒤 다시 저장해 주세요.", notSaved: "이 브라우저에는 저장할 수 없어, 창을 닫으면 저장한 게임이 사라집니다.", loadQ: "저장한 때로 돌아갈까요?", loadSub: "이 퍼즐에서 지금까지 맞춘 상태는 사라집니다. 남겨 두려면 취소하고 먼저 저장해 주세요.", loadYes: "돌아가기", removeSlotQ: "저장한 게임을 지울까요?", removeSlotSub: "지우면 되돌릴 수 없습니다.", sound: "소리",
     tipMove: "조각을 끌어서 옮겨 보세요. 첫 조각을 움직이면 시간이 흐릅니다.", tipTurn: "조각을 누르면 돌아갑니다. 방향이 같아야 붙습니다.", paused: "잠시 멈췄습니다", pausedSub: "시간도 함께 멈춰 있습니다.", keepGoing: "계속하기",
     started: "{name}, {n}조각", joined: "{n}조각 중 {j}조각을 맞췄습니다.", picked: "{n}덩어리 중 {k}번째", noJoin: "붙는 조각이 없습니다.", rivalDone: "컴퓨터가 {t}에 끝냈습니다. 계속 맞춰도 됩니다.",
     won: "이겼습니다", done: "완성했습니다", ahead: "컴퓨터보다 {t} 빨랐습니다.", behind: "컴퓨터가 {t} 먼저 끝냈습니다.", tie: "컴퓨터와 같은 시간에 끝냈습니다.", hinted1: "힌트를 1번 써서 최고 기록에는 남지 않습니다.", hinted: "힌트를 {k}번 써서 최고 기록에는 남지 않습니다.", record: "최고 기록을 새로 세웠습니다.", myTime: "내 기록", another: "다른 사진 고르기", again: "다시 하기",
     restartQ: "처음부터 다시 할까요?", restartSub: "지금까지 맞춘 조각이 모두 흩어집니다.", restartYes: "처음부터", removeQ: "이 사진을 지울까요?", removeSub: "이 사진으로 하던 퍼즐과 저장한 게임도 함께 지워집니다. 원본 파일은 그대로 남습니다.", removeYes: "지우기", cancel: "취소", close: "닫기",
     notImage: "사진 파일이 아닙니다. JPG, PNG, WebP 사진을 올려 주세요.", cropped: "아주 긴 사진이라 가운데 부분만 사용합니다.", heic: "이 브라우저는 HEIC 사진을 열지 못합니다. JPG로 바꿔서 올려 주세요.", unreadable: "‘{name}’ 파일을 열 수 없습니다. JPG, PNG, WebP 사진인지 확인해 주세요.", tooMany: "사진은 {n}장까지 보관합니다. 쓰지 않는 사진을 지운 뒤 다시 올려 주세요.", unsaved: "이 브라우저에는 사진을 저장할 수 없어, 창을 닫으면 사진이 사라집니다.", lostPhoto: "저장된 사진을 열지 못했습니다. 지우고 다시 올려 주세요.", failed: "퍼즐을 만들지 못했습니다. 조각 수를 줄이거나 다른 사진으로 해 보세요.",
-    hMove: "옮기기", hMoveD: "조각을 끌어서 옮깁니다. 붙은 조각은 함께 움직입니다.", hTurn: "돌리기", hTurnD: "조각을 누르면 시계 방향으로 90도 돌아갑니다. 마우스 오른쪽 버튼은 반대로 돌립니다.", hJoin: "붙이기", hJoinD: "맞는 조각을 가까이 놓으면 저절로 붙습니다.", hZoom: "확대", hZoomD: "마우스 휠을 굴리거나 두 손가락으로 벌립니다. 빈 곳을 끌면 판이 움직입니다.",
-    hKeys: "키보드", kNext: "다음 조각 고르기", kArrows: "방향키", kArrowsD: "고른 조각 옮기기 (Shift를 누르면 크게)", kEnterD: "내려놓고 붙이기", kToolsD: "미리보기, 힌트, 전체 보기, 저장", credits: "기본 이미지", creditsD: "붉은 협곡: Ashim D’Silva (CC0). 눈 덮인 돌로미티: Benjamin Voros (CC0). 오렌지 나무가 있는 저택: 베르트 모리조, 1841~1895 (퍼블릭 도메인). 클레이 셀카: 저장소 주인 제공.",
+    hMove: "옮기기", hMoveD: "조각을 끌어서 옮깁니다. 붙은 조각은 함께 움직입니다.", hTurn: "돌리기", hTurnD: "조각을 누르면 시계 방향으로 90도 돌아갑니다. 마우스 오른쪽 버튼은 반대로 돌립니다.", hJoin: "붙이기", hJoinD: "맞는 조각을 가까이 놓으면 저절로 붙습니다.", hPeek: "원본 사진", hPeekD: "아래 버튼을 누르면 원본 사진이 떠 있어, 보면서 맞출 수 있습니다. 끌면 옮겨지고 누르면 커집니다.", hZoom: "확대", hZoomD: "마우스 휠을 굴리거나 두 손가락으로 벌립니다. 빈 곳을 끌면 판이 움직입니다.",
+    hKeys: "키보드", kNext: "다음 조각 고르기", kArrows: "방향키", kArrowsD: "고른 조각 옮기기 (Shift를 누르면 크게)", kEnterD: "내려놓고 붙이기", kToolsD: "원본 사진, 힌트, 전체 보기, 저장", credits: "기본 이미지", creditsD: "붉은 협곡: Ashim D’Silva (CC0). 눈 덮인 돌로미티: Benjamin Voros (CC0). 오렌지 나무가 있는 저택: 베르트 모리조, 1841~1895 (퍼블릭 도메인). 클레이 셀카: 저장소 주인 제공.",
     "ex-canyon": "붉은 협곡", "ex-alps": "눈 덮인 돌로미티", "ex-villa": "오렌지 나무가 있는 저택", "ex-clay": "클레이 셀카", min: "{m}분", sec: "{s}초"
   },
   en: {
     title: "My Photo Puzzle", about: "Turn your own photos into jigsaw puzzles, and race the computer if you like.", lead: "Add a photo and it gets cut into puzzle pieces. Photos stay on this device and are never sent anywhere.",
-    photosLabel: "Photos to turn into a puzzle", upload: "Add photo", opening: "Opening", uploadDrop: "or drop one here", uploadTouch: "album or camera", dropHere: "Drop here to make a puzzle", pasted: "Pasted photo", removeLabel: "Delete {name}",
+    photosLabel: "Photos to turn into a puzzle", upload: "Add photo", opening: "Opening", uploadDrop: "or drop one here", uploadTouch: "album or camera", dropHere: "Drop here to make a puzzle", myPhoto: "My photo", removeLabel: "Delete {name}",
     count: "Pieces", shape: "Piece shape", jigsaw: "Jigsaw", tile: "Square tiles", turn: "Rotation", turnOn: "Rotated", turnOff: "Upright", rival: "Race the computer", off: "Off", slow: "Easy", normal: "Normal", fast: "Fast",
     info: "{cols} across × {rows} down, {n} pieces", infoRival: "{cols} × {rows}, {n} pieces. Computer: about {t}", heroLabel: "{name}, cut into {n} pieces", start: "Start puzzle", resume: "Continue ({j}/{n})", fresh: "Start over", best: "Best time {t}", howTo: "How to play",
-    puzzle: "Puzzle", table: "Puzzle table", back: "Back to photos", me: "You", computer: "Computer", computerTime: "Computer {t}", miniLabel: "Picture revealed as far as the computer has got", toolsLabel: "Puzzle tools", peek: "Preview", hint: "Hint", whole: "Fit", pause: "Pause", save: "Save", slots: "Saved games", slotsN: "Saved games ({n})", slotInfo: "{j} of {n} pieces, {t}", load: "Load", saved: "Saved. Load it any time from Saved games.", slotsFull: "Up to {n} games can be saved. Delete one in Saved games, then save again.", notSaved: "This browser can’t store games, so saves will be gone when you close the page.", loadQ: "Go back to this save?", loadSub: "Your current progress on this puzzle will be lost. To keep it, cancel and save first.", loadYes: "Go back", removeSlotQ: "Delete this saved game?", removeSlotSub: "You can’t undo this.", sound: "Sound", finishedPhoto: "Finished photo",
+    puzzle: "Puzzle", table: "Puzzle table", back: "Back to photos", me: "You", computer: "Computer", computerTime: "Computer {t}", miniLabel: "Picture revealed as far as the computer has got", toolsLabel: "Puzzle tools", peek: "Original", peekGrow: "Enlarge the original photo", peekShrink: "Shrink the original photo", peekTip: "Drag the photo to move it. Tap it to enlarge.", hint: "Hint", whole: "Fit", pause: "Pause", save: "Save", saveNow: "Save now", slots: "Saved games", slotsN: "Saved games ({n})", slotInfo: "{j} of {n} pieces, {t}", load: "Load", saved: "Saved. Load it any time from Saved games.", slotsFull: "Up to {n} games can be saved. Delete one in Saved games, then save again.", notSaved: "This browser can’t store games, so saves will be gone when you close the page.", loadQ: "Go back to this save?", loadSub: "Your current progress on this puzzle will be lost. To keep it, cancel and save first.", loadYes: "Go back", removeSlotQ: "Delete this saved game?", removeSlotSub: "You can’t undo this.", sound: "Sound",
     tipMove: "Drag a piece to move it. The clock starts with your first move.", tipTurn: "Tap a piece to turn it. Pieces join only when they face the same way.", paused: "Paused", pausedSub: "The clock is stopped too.", keepGoing: "Resume",
     started: "{name}, {n} pieces", joined: "{j} of {n} pieces joined.", picked: "Group {k} of {n}", noJoin: "Nothing joined.", rivalDone: "The computer finished in {t}. You can keep going.",
     won: "You won", done: "Puzzle complete", ahead: "You beat the computer by {t}.", behind: "The computer finished {t} sooner.", tie: "You tied with the computer.", hinted1: "You used 1 hint, so this doesn’t count as a best time.", hinted: "You used {k} hints, so this doesn’t count as a best time.", record: "That’s a new best time.", myTime: "Your time", another: "Pick another photo", again: "Play again",
     restartQ: "Start over?", restartSub: "All the pieces you’ve joined will be scattered again.", restartYes: "Start over", removeQ: "Delete this photo?", removeSub: "Puzzles and saved games that use it are deleted too. Your original file stays where it is.", removeYes: "Delete", cancel: "Cancel", close: "Close",
     notImage: "That isn’t an image file. Add a JPG, PNG or WebP photo.", cropped: "This photo is very long, so only the middle part is used.", heic: "This browser can’t open HEIC photos. Convert it to JPG and add it again.", unreadable: "Couldn’t open “{name}”. Check that it’s a JPG, PNG or WebP photo.", tooMany: "Up to {n} photos are kept. Delete one you don’t need, then add this again.", unsaved: "This browser can’t store photos, so they’ll be gone when you close the page.", lostPhoto: "Couldn’t open the saved photo. Delete it and add it again.", failed: "Couldn’t make the puzzle. Try fewer pieces or another photo.",
-    hMove: "Move", hMoveD: "Drag a piece. Joined pieces move together.", hTurn: "Turn", hTurnD: "Tap or click a piece to turn it 90° clockwise. Right-click turns it the other way.", hJoin: "Join", hJoinD: "Put matching pieces close together and they snap into place.", hZoom: "Zoom", hZoomD: "Scroll, or pinch with two fingers. Drag an empty spot to move the table.",
-    hKeys: "Keyboard", kNext: "Pick the next piece", kArrows: "Arrow keys", kArrowsD: "Move the picked piece (hold Shift for bigger steps)", kEnterD: "Put it down and join it", kToolsD: "Preview, hint, fit to screen, save", credits: "Built-in pictures", creditsD: "Red Canyon: Ashim D’Silva (CC0). Snowy Dolomites: Benjamin Voros (CC0). Villa with Orange Trees: Berthe Morisot, 1841–1895 (public domain). Clay Selfie: provided by the repository owner.",
+    hMove: "Move", hMoveD: "Drag a piece. Joined pieces move together.", hTurn: "Turn", hTurnD: "Tap or click a piece to turn it 90° clockwise. Right-click turns it the other way.", hJoin: "Join", hJoinD: "Put matching pieces close together and they snap into place.", hPeek: "Original", hPeekD: "The button below keeps the original photo on screen while you play. Drag it to move it, tap it to enlarge.", hZoom: "Zoom", hZoomD: "Scroll, or pinch with two fingers. Drag an empty spot to move the table.",
+    hKeys: "Keyboard", kNext: "Pick the next piece", kArrows: "Arrow keys", kArrowsD: "Move the picked piece (hold Shift for bigger steps)", kEnterD: "Put it down and join it", kToolsD: "Original photo, hint, fit to screen, save", credits: "Built-in pictures", creditsD: "Red Canyon: Ashim D’Silva (CC0). Snowy Dolomites: Benjamin Voros (CC0). Villa with Orange Trees: Berthe Morisot, 1841–1895 (public domain). Clay Selfie: provided by the repository owner.",
     "ex-canyon": "Red Canyon", "ex-alps": "Snowy Dolomites", "ex-villa": "Villa with Orange Trees", "ex-clay": "Clay Selfie", min: "{m} min", sec: "{s} sec"
   }
 };
 let lang = "en"; // 첫 방문은 브라우저 언어를 따르고, 고르면 그 언어를 기억한다
 const t = (key, vars = {}) => (TEXT[lang][key] ?? TEXT.en[key] ?? key).replace(/\{(\w+)\}/g, (all, k) => k in vars ? vars[k] : all);
-const nameOf = p => p.data ? p.name || t("pasted") : t(p.id);
+// 카메라나 앱이 붙인 이름(59e354d7-0e85-…, IMG_1234, KakaoTalk_2026…)은 보여 주지 않는다. 사람이 쓴 낱말이 있을 때만 그 이름을 쓴다
+const AUTO_WORDS = /^(img|image|images|photo|picture|pic|dsc[fn]?|dcim|pxl|mvimg|kakaotalk|screenshot|screen|shot|received|fb|edited|copy|file|download|unnamed|untitled|스크린샷|이미지|사진|제목|없음|오전|오후|am|pm|at)$/i;
+function plainName(raw) {
+  const name = (raw || "").normalize("NFC").replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, " ").replace(/\s+/g, " ").trim(), jumbled = w => w.length >= 6 && (w.match(/\d+|\D+/g) || []).length >= 4;
+  return name.split(/[\s_.\-()[\]~+,]+/).some(w => /\p{L}/u.test(w) && !AUTO_WORDS.test(w.replace(/\d+$/, "")) && !jumbled(w) && !/^(.|\d+[a-z]?)$/i.test(w)) ? name : "";
+}
+const nameOf = p => p.data ? plainName(p.name) || t("myPhoto") : t(p.id);
 
 // ---------- 사진 보관함 (IndexedDB) ----------
 const db = {
@@ -342,7 +349,7 @@ async function addFiles(files) {
     } catch { failed ||= f.name; }
   }
   adding = false; $("upload-label").textContent = t("upload"); if (added) { photoStrip(); choose(added); $("strip").scrollTo({ left: 0 }); }
-  if (failed) toast(/\.hei[cf]$/i.test(failed) ? t("heic") : t("unreadable", { name: failed }), 6000);
+  if (failed) toast(/\.hei[cf]$/i.test(failed) ? t("heic") : t("unreadable", { name: plainName(failed) || t("myPhoto") }), 6000);
   else if (full_) toast(t("tooMany", { n: MAX_PHOTOS }), 6000);
   else if (unsaved) toast(t("unsaved"), 6000); else if (note) toast(note);
 }
@@ -585,13 +592,27 @@ function score() {
 function drawMini(k) { const g = game, c = $("mini"), { cols, rows, w, h } = g.cut, s = Math.min(116/w, 74/h), mw = Math.round(w*s*2), mh = Math.round(h*s*2); if (c.width !== mw || c.height !== mh) { c.width = mw; c.height = mh; c.style.width = mw/2 + "px"; c.style.height = mh/2 + "px"; } const x = c.getContext("2d"); x.fillStyle = "#103c33"; x.fillRect(0, 0, mw, mh); x.imageSmoothingQuality = "medium"; for (const i of g.rival.order.slice(0, k)) { const a = i % cols, b = Math.floor(i/cols); x.drawImage(g.image, a*w/cols, b*h/rows, w/cols, h/rows, a*mw/cols, b*mh/rows, mw/cols, mh/rows); } x.strokeStyle = "rgba(214,242,228,.22)"; x.beginPath(); for (let a = 1; a < cols; a++) { x.moveTo(a*mw/cols, 0); x.lineTo(a*mw/cols, mh); } for (let b = 1; b < rows; b++) { x.moveTo(0, b*mh/rows); x.lineTo(mw, b*mh/rows); } x.stroke(); }
 function tools() { for (const id of ["hint", "peek-btn", "save"]) $(id).disabled = game.busy; }
 function tip() { const g = game, key = g.over || g.paused ? "" : !g.did.move ? "tipMove" : g.set.turn === "on" && !g.did.turn ? "tipTurn" : ""; $("tip").hidden = !key; $("tip").firstElementChild.textContent = key && t(key); }
-function placePeek() { const a = tableArea(), f = fitTo({ x: 0, y: 0, w: game.cut.w, h: game.cut.h }, { x: a.x + 14, y: a.y + 8, w: a.w - 28, h: a.h - 16 }), w = game.cut.w*f.k, h = game.cut.h*f.k; $("peek").style.cssText = `left:${f.sx - w/2 - 8}px;top:${f.sy - h/2 - 8}px;width:${w + 16}px;height:${h + 16}px`; }
-function peek(on) { if (!game || game.over) return; if (on) { game.begin(); const c = $("peek").firstElementChild; c.width = game.cut.w; c.height = game.cut.h; c.getContext("2d").drawImage(game.image, 0, 0); placePeek(); } $("peek").hidden = !on; $("peek-btn").setAttribute("aria-pressed", on); }
-function pause(on) { if (!game || game.over) return; if (on) { if (game.held) game.drop(); peek(false); save(); } game.paused = on; $("pause").hidden = !on; tip(); (on ? $("resume") : table).focus({ preventScroll: true }); }
+const photo = { big: false, at: null }; // 원본 사진 창. at은 끌어다 놓은 자리
+function placePeek() {
+  const a = tableArea(), { w, h } = game.cut, el = $("peek"), k = photo.big ? Math.min((a.w - 12)/w, (a.h - 12)/h) : Math.min(clamp(a.w*.3, 150, 340)/w, a.h*.42/h), bw = w*k + 12, bh = h*k + 12;
+  const [x, y] = photo.big ? [a.x + (a.w - bw)/2, a.y + (a.h - bh)/2] : photo.at || [a.x + a.w - bw, a.y]; el.style.cssText = `left:${clamp(x, 4, Math.max(4, W - bw - 4))}px;top:${clamp(y, 4, Math.max(4, H - bh - 4))}px;width:${bw}px;height:${bh}px`; el.setAttribute("aria-label", t(photo.big ? "peekShrink" : "peekGrow"));
+}
+function peek(on) {
+  if (!game || game.over) return; if (on) { const c = $("peek").firstElementChild; c.width = game.cut.w; c.height = game.cut.h; c.getContext("2d").drawImage(game.image, 0, 0); photo.big = false; placePeek(); if (!store.get("peekTold")) { store.set("peekTold", true); toast(t("peekTip")); } }
+  $("peek").hidden = !on; $("peek-btn").setAttribute("aria-pressed", on);
+}
+{ // 끌기와 누르기를 구분한다
+  const el = $("peek"); let from = null, dragged = false;
+  el.addEventListener("pointerdown", e => { if (e.button > 0) return; const b = el.getBoundingClientRect(); from = [e.clientX, e.clientY, b.left, b.top]; dragged = false; try { el.setPointerCapture(e.pointerId); } catch {} });
+  el.addEventListener("pointermove", e => { if (!from || photo.big) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (!dragged && Math.hypot(dx, dy) < 7) return; dragged = true; photo.at = [from[2] + dx, from[3] + dy]; placePeek(); });
+  for (const k of ["pointerup", "pointercancel"]) el.addEventListener(k, () => { from = null; });
+  el.addEventListener("click", () => { if (dragged) { dragged = false; return; } photo.big = !photo.big; placePeek(); });
+}
+function pause(on) { if (!game || game.over) return; if (on) { if (game.held) game.drop(); save(); } game.paused = on; $("pause").hidden = !on; tip(); (on ? $("resume") : table).focus({ preventScroll: true }); }
 
 function endArea() { const e = $("end").getBoundingClientRect(), pad = W < 700 ? 14 : 28; return { x: pad, y: pad, w: W - pad*2, h: Math.max(80, e.top - pad*1.8) }; }
 function finished(g) {
-  const bests = store.get("bests", {}), key = saveKey(g.set), old = bests[key], record = !g.hints && (!old || g.time < old); if (record) { bests[key] = g.time; store.set("bests", bests); } dropSave(g.set); peek(false); sound.play("win");
+  const bests = store.get("bests", {}), key = saveKey(g.set), old = bests[key], record = !g.hints && (!old || g.time < old); if (record) { bests[key] = g.time; store.set("bests", bests); } dropSave(g.set); $("peek").hidden = true; sound.play("win");
   const gap = g.rival ? Math.floor(g.rival.total) - Math.floor(g.time) : 0, text = []; if (g.rival) text.push(gap > 0 ? t("ahead", { t: spoken(gap) }) : gap < 0 ? t("behind", { t: spoken(-gap) }) : t("tie")); if (g.hints) text.push(t(g.hints === 1 ? "hinted1" : "hinted", { k: g.hints })); else if (record && old) text.push(t("record"));
   $("end-title").textContent = g.rival && gap > 0 && !g.hints ? t("won") : t("done"); $("end-text").textContent = text.join(" "); $("end-text").hidden = !text.length; $("end-me").textContent = mmss(g.time); $("end-it-row").hidden = !g.rival; if (g.rival) $("end-it").textContent = mmss(g.rival.total);
   document.body.classList.add("done"); $("end").hidden = false; tip(); flyTo(fitTo(g.pictureAt(), endArea()), .9); redraw(); say(`${$("end-title").textContent}. ${spoken(g.time)}.`); setTimeout(() => { if (game === g) $("end").focus({ preventScroll: true }); }, 400);
@@ -631,7 +652,7 @@ for (const k of ["gesturestart", "gesturechange"]) document.addEventListener(k, 
 addEventListener("keydown", e => {
   if (!game || document.querySelector("dialog[open]") || e.metaKey || e.altKey || e.ctrlKey) return; const k = e.key.toLowerCase(), g = game, onButton = document.activeElement && document.activeElement.closest("button");
   if (k === "escape") { if (!$("peek").hidden) peek(false); else if (g.held) g.drop(); else if (g.over) toMenu(); else pause(!g.paused); return; } if (!ready()) return;
-  if (k === "p") { peek($("peek").hidden); return; } if (k === "h") { g.hint(); return; } if (k === "s") { saveSlot(); return; } if (k === "0") { home(); return; } if (k === "+" || k === "=" || k === "-") { zoomAt(k === "-" ? .8 : 1.25, g.base.sx, g.base.sy); return; }
+  if (k === "p") { $("peek-btn").click(); return; } if (k === "h") { g.hint(); return; } if (k === "s") { saveSlot(); return; } if (k === "0") { home(); return; } if (k === "+" || k === "=" || k === "-") { zoomAt(k === "-" ? .8 : 1.25, g.base.sx, g.base.sy); return; }
   if (k === "n") { const heads = [...new Set(g.Q.map(q => q.g))], at = g.sel < 0 ? -1 : heads.indexOf(g.Q[g.sel].g), next = heads[(at + (e.shiftKey ? -1 : 1) + heads.length) % heads.length]; g.sel = g.Q.findIndex(q => q.g === next); g.raise(g.group(next)); say(t("picked", { n: heads.length, k: heads.indexOf(next) + 1 })); table.focus({ preventScroll: true }); redraw(); return; }
   if (k === "r") { const q = g.held ? g.held.lead : g.sel >= 0 ? g.Q[g.sel] : hover && pieceAt(hover[0], hover[1], 0); if (q) g.turn(q, e.shiftKey); return; }
   if (g.sel < 0 || onButton) return; const q = g.Q[g.sel], way = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[k];
@@ -671,7 +692,7 @@ async function startGame(set, fresh, slot) { // slot: 저장한 게임에서 불
   if (starting) return; starting = true; sound.wake(); try {
     const image = await fullOf(set.photo), saved = slot || (fresh ? null : store.get("saves", {})[saveKey(set)]); if (fresh) dropSave(set); await new Promise(r => setTimeout(r)); document.body.classList.add("playing"); document.body.classList.remove("done"); document.body.classList.toggle("solo", !PACE[set.rival]); scrollTo(0, 0);
     for (const id of ["end", "pause", "peek"]) $(id).hidden = true; $("peek-btn").setAttribute("aria-pressed", "false"); fingers.clear(); press = pinch = null; shown = ""; game = null; const usable = saved && Array.isArray(saved.q) && saved.q.length === set.n; game = new Game(set, set.photo, image, tableArea(), usable ? saved : null);
-    $("target").textContent = game.rival ? t("computerTime", { t: mmss(game.rival.total) }) : nameOf(set.photo); tip(); resize(); tools(); table.focus({ preventScroll: true }); say(t("started", { name: nameOf(set.photo), n: set.n }));
+    $("target").textContent = game.rival ? t("computerTime", { t: mmss(game.rival.total) }) : nameOf(set.photo); tip(); resize(); tools(); if (store.get("peek")) peek(true); table.focus({ preventScroll: true }); say(t("started", { name: nameOf(set.photo), n: set.n }));
   } catch (err) { console.error(err); document.body.classList.remove("playing"); game = null; toast(t("failed")); } finally { starting = false; }
 }
 function toMenu() { if (game) { if (game.held) game.drop(); save(); } game = null; document.body.classList.remove("playing", "done", "solo"); pick.seed = newSeed(); options(); resize(); $("start").focus({ preventScroll: true }); }
@@ -680,7 +701,7 @@ for (const n of COUNTS) { const l = document.createElement("label"); l.innerHTML
 $("options").addEventListener("change", e => { const { name, value } = e.target; prefs[name] = name === "want" ? +value : value; store.set("prefs", prefs); options(); if (name === "want" || name === "shape") drawHero(); });
 $("options").addEventListener("submit", e => { e.preventDefault(); startGame(setNow(), false); }); $("fresh").onclick = () => startGame(setNow(), true);
 $("file").addEventListener("change", e => { const f = [...e.target.files]; e.target.value = ""; addFiles(f); });
-$("back").onclick = toMenu; $("end-menu").onclick = toMenu; $("end-again").onclick = () => startGame(game.set, true); $("peek-btn").onclick = () => peek($("peek").hidden); $("peek").onclick = () => peek(false); $("hint").onclick = () => { peek(false); if (ready()) game.hint(); }; $("whole").onclick = () => home(); $("save").onclick = saveSlot; $("pause-btn").onclick = () => pause(true); $("resume").onclick = () => pause(false);
+$("back").onclick = toMenu; $("end-menu").onclick = toMenu; $("end-again").onclick = () => startGame(game.set, true); $("peek-btn").onclick = () => { peek($("peek").hidden); store.set("peek", !$("peek").hidden); }; $("hint").onclick = () => { if (ready()) game.hint(); }; $("whole").onclick = () => home(); $("save").onclick = $("pause-save").onclick = saveSlot; $("pause-btn").onclick = () => pause(true); $("resume").onclick = () => pause(false);
 $("restart").onclick = () => confirmBox(t("restartQ"), t("restartSub"), t("restartYes"), () => startGame(game.set, true));
 const showSound = () => $("mute").setAttribute("aria-pressed", sound.on); $("mute").onclick = () => { sound.on = !sound.on; store.set("sound", sound.on); sound.wake(); showSound(); }; showSound();
 let over = 0; const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes("Files");
