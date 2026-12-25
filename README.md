@@ -47,13 +47,14 @@ python3 -m http.server 8000
 
 ## 기본 이미지 출처
 
-모두 저작권이 없는 이미지이며, 크기를 줄여 `index.html` 안에 넣었습니다.
+크기를 줄여 `index.html` 안에 넣었습니다. 앞의 세 장은 저작권이 없는 이미지이고, `클레이 셀카`는 저장소 주인이 제공한 이미지라 자유 이용 대상이 아닙니다.
 
 | 이미지 | 만든 사람 | 라이선스 | 출처 |
 | --- | --- | --- | --- |
 | 붉은 협곡 | Ashim D'Silva | CC0 (2016-11-13 공개) | [Unsplash](https://unsplash.com/photos/WeYamle9fDM), [elementary/wallpapers](https://github.com/elementary/wallpapers) |
 | 눈 덮인 돌로미티 | Benjamin Voros | CC0 (2017-05-02 공개) | [Unsplash](https://unsplash.com/photos/yrwpJwDNSHE), [elementary/wallpapers](https://github.com/elementary/wallpapers) |
 | 오렌지 나무가 있는 저택 | 베르트 모리조 (1841~1895) | 퍼블릭 도메인 | [WikiArt](https://www.wikiart.org/en/berthe-morisot/villa-with-orange-trees-nice), [WordPress Twenty Twenty-One](https://github.com/WordPress/WordPress/tree/master/wp-content/themes/twentytwentyone) |
+| 클레이 셀카 | 저장소 주인 제공 | 자유 이용 허락 없음 | |
 
 Unsplash는 2017년 6월에 라이선스를 바꾸기 전까지 모든 사진을 CC0로 공개했습니다. 지금 Unsplash 페이지에는 새 라이선스가 표시되지만, 그 전에 CC0로 공개된 권리는 철회되지 않습니다. 사진별 CC0 표기는 [elementary/wallpapers의 저작권 문서](https://github.com/elementary/wallpapers/blob/deb-packaging/debian/copyright)에서 확인할 수 있습니다.
 
@@ -67,4 +68,4 @@ A browser game that cuts your own photos into jigsaw puzzles. It is a single `in
 - Save up to 20 games and load them later. The game in progress is also saved automatically.
 - Korean and English, with mouse, touch and keyboard controls.
 
-The three built-in pictures are CC0 or public domain; sources are in the table above.
+Three of the built-in pictures are CC0 or public domain; sources are in the table above. "Clay Selfie" was provided by the repository owner and is not licensed for reuse.
